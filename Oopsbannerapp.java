@@ -1,22 +1,61 @@
 public class Oopsbannerapp {
 
-   public static void main(String[] args) {
+    
+     public static void main(String[] args) {
 
-        // Step 1: Declare array with size
         String[] banner = new String[7];
 
-        // Step 2: Populate array elements one by one
-        banner[0] = String.join("", " ***** ", "   ", " ***** ", "  ", " ***** ", "   ", " ***** ");
-        banner[1] = String.join("", "*     *", "  ", "*     *", "  ", "*    * ", "  ", "*     *");
-        banner[2] = String.join("", "*     *", "  ", "*     *", "  ", "*    * ", "  ", "*      ");
-        banner[3] = String.join("", "*     *", "  ", "*     *", "  ", "*****  ", "   ", " ***** ");
-        banner[4] = String.join("", "*     *", "  ", "*     *", "  ", "*      ", "        ", "*");
-        banner[5] = String.join("", "*     *", "  ", "*     *", "  ", "*      ", "  ", "*     *");
-        banner[6] = String.join("", " ***** ", "   ", " ***** ", "  ", "*      ", "   ", " ***** ");
+        String[] O = buildO();
+        String[] P = buildP();
+        String[] S = buildS();
 
-        // Step 3: Loop to print
+        // Combine letters to form "OOPS"
+        for (int i = 0; i < banner.length; i++) {
+            banner[i] = String.join("   ", O[i], O[i], P[i], S[i]);
+        }
+
+        // Print banner
         for (String line : banner) {
             System.out.println(line);
         }
     }
-}
+
+    // Static method to build letter O
+    public static String[] buildO() {
+        return new String[]{
+            " ***** ",
+            "*     *",
+            "*     *",
+            "*     *",
+            "*     *",
+            "*     *",
+            " ***** "
+        };
+    }
+
+    // Static method to build letter P
+    public static String[] buildP() {
+        return new String[]{
+            "*****  ",
+            "*    * ",
+            "*    * ",
+            "*****  ",
+            "*      ",
+            "*      ",
+            "*      "
+        };
+    }
+
+    // Static method to build letter S
+    public static String[] buildS() {
+        return new String[]{
+            " ***** ",
+            "*     *",
+            "*      ",
+            " ***** ",
+            "      *",
+            "*     *",
+            " ***** "
+        };
+    }
+    }
